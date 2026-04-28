@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Radio K5 self-hosted digital oscillator synth." />
+  <title>Radio K5 • Digital Oscillator</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="synth-shell" aria-label="Radio K5 Digital Oscillator">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">Self-hosted WebAudio instrument</p>
+        <h1>RADIO K5</h1>
+        <p class="subtitle">Digital oscillator, resonant filter, ADSR, polyphonic keyboard, and live scope.</p>
+      </div>
+      <button id="audio-toggle" class="power-button" type="button" aria-pressed="false">Start Audio</button>
+    </header>
+
+    <section class="scope-card" aria-label="Audio visualizer">
+      <canvas id="scope" width="960" height="180"></canvas>
+      <div id="status" class="status">Audio engine is parked. Press Start Audio.</div>
+    </section>
+
+    <section class="controls" aria-label="Synth controls">
+      <article class="section">
+        <h2>Oscillator</h2>
+        <div class="button-row" role="group" aria-label="Waveform selection">
+          <button class="wave-btn active" data-wave="sawtooth" type="button">SAW</button>
+          <button class="wave-btn" data-wave="square" type="button">SQUARE</button>
+          <button class="wave-btn" data-wave="triangle" type="button">TRI</button>
+          <button class="wave-btn" data-wave="sine" type="button">SINE</button>
+        </div>
+
+        <label for="detune">Detune <span id="detune-val">0</span> cents</label>
+        <input type="range" id="detune" min="-50" max="50" value="0" step="1" />
+
+        <label for="sublevel">Sub Osc <span id="sub-val">0.20</span></label>
+        <input type="range" id="sublevel" min="0" max="0.7" value="0.2" step="0.01" />
+      </article>
+
+      <article class="section">
+        <h2>ADSR Envelope</h2>
+        <label for="attack">Attack <span id="att-val">0.01</span>s</label>
+        <input type="range" id="attack" min="0.001" max="2" value="0.01" step="0.001" />
+
+        <label for="decay">Decay <span id="dec-val">0.30</span>s</label>
+        <input type="range" id="decay" min="0.01" max="3" value="0.3" step="0.01" />
+
+        <label for="sustain">Sustain <span id="sus-val">0.70</span></label>
+        <input type="range" id="sustain" min="0" max="1" value="0.7" step="0.01" />
+
+        <label for="release">Release <span id="rel-val">0.80</span>s</label>
+        <input type="range" id="release" min="0.01" max="4" value="0.8" step="0.01" />
+      </article>
+
+      <article class="section">
+        <h2>Resonant Filter</h2>
+        <label for="cutoff">Cutoff <span id="cut-val">1200</span> Hz</label>
+        <input type="range" id="cutoff" min="80" max="12000" value="1200" step="10" />
+
+        <label for="resonance">Resonance <span id="res-val">8.0</span></label>
+        <input type="range" id="resonance" min="0.1" max="30" value="8" step="0.1" />
+
+        <label for="filterenv">Filter Env <span id="filterenv-val">0.30</span></label>
+        <input type="range" id="filterenv" min="0" max="1" value="0.3" step="0.01" />
+      </article>
+
+      <article class="section">
+        <h2>Output</h2>
+        <label for="volume">Master Volume <span id="vol-val">0.70</span></label>
+        <input type="range" id="volume" min="0" max="1" value="0.7" step="0.01" />
+
+        <label for="delaymix">Delay Mix <span id="delaymix-val">0.12</span></label>
+        <input type="range" id="delaymix" min="0" max="0.5" value="0.12" step="0.01" />
+
+        <button id="panic" class="utility-button" type="button">Panic / Stop All</button>
+      </article>
+    </section>
+
+    <section class="keyboard-panel" aria-label="Playable keyboard">
+      <div class="keyboard-help">
+        <strong>Computer keys:</strong> A W S E D F T G Y H U J K. Use Z / X to change octave.
+        <span id="octave-display">Octave: 4</span>
+      </div>
+      <div id="keyboard" class="keyboard" aria-label="On-screen piano keyboard"></div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
